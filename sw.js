@@ -1,6 +1,6 @@
 /* 减脂打卡 Service Worker：离线缓存，安装后断网也能用
    策略：页面 HTML 网络优先（保证更新能及时生效），图标等静态资源缓存优先 */
-const CACHE = "cutfat-v4";
+const CACHE = "cutfat-v5";
 const ASSETS = [
   "./",
   "./index.html",

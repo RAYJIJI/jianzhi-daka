@@ -999,15 +999,16 @@ function renderFoodCats(){
 }
 function renderFoodChips(){
   const q=document.getElementById("foodSearch").value.trim().toLowerCase();
-  const list=allFoods().filter(f=>{
+  const all=allFoods();
+  const list=all.filter(f=>{
     const catOk=activeFoodCat==="全部"||f[3]===activeFoodCat;
     const qOk=!q||f[0].toLowerCase().includes(q);
     return catOk&&qOk;
   });
   const box=document.getElementById("foodChips");
-  box.innerHTML=list.length?list.map((f,i)=>{
+  box.innerHTML=list.length?list.map(f=>{
     const custom=f[3]==="自定义"?" custom":"";
-    return '<div class="chip'+custom+'" data-idx="'+allFoods().indexOf(f)+'">'+f[0]+'<span class="kc">'+(f[6]?"≈":"")+f[1]+'/100g</span></div>';
+    return '<div class="chip'+custom+'" data-idx="'+all.indexOf(f)+'">'+f[0]+'<span class="kc">'+(f[6]?"≈":"")+f[1]+'/100g</span></div>';
   }).join(""):'<div class="empty" style="width:100%">没找到，试试「自定义食物」添加</div>';
 }
 function renderFoodList(){
